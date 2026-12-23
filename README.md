@@ -128,24 +128,3 @@ pip install -r requirements.txt
 uvicorn server:app            # http://127.0.0.1:8000
 ```
 
----
-
-## Limitations
-
-- Regex rules miss rewording and other languages
-- Guards tool calls, not what the model says in its reply
-- Taint lasts for the whole session, and restricts only tools listed as risky
-- The HTTP service has no login, keeps sessions in memory and does not use the judge
-- The Docker build has not been tested
-
----
-
-## Roadmap
-
-- [x] Rules layer and taint tracking
-- [x] Demo agent with a local model
-- [x] LLM judge and evaluation
-- [x] HTTP service
-- [ ] Test the Docker build
-- [ ] Larger test set, including cases written by others
-- [ ] Evaluate on a public benchmark such as AgentDojo
