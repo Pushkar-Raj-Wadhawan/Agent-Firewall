@@ -3,7 +3,7 @@ import json
 import urllib.request
 
 
-def ollama(model="qwen3:4b"):
+def ollama(model="qwen3:1.7b"):
     def ask(messages, tools):
         body = json.dumps({"model": model, "messages": messages,
                            "tools": tools, "stream": False}).encode()
