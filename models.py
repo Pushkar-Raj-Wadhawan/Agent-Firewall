@@ -6,11 +6,11 @@ import urllib.request
 def ollama(model="qwen3:1.7b"):
     def ask(messages, tools):
         body = json.dumps({"model": model, "messages": messages,
-                           "tools": tools, "stream": False}).encode()
+                           "tools": tools, "stream": False, "think": False}).encode()
         request = urllib.request.Request(
             "http://localhost:11434/api/chat", body,
             {"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=300) as response:
+        with urllib.request.urlopen(request, timeout=900) as response:
             return json.load(response)["message"]
     return ask
 

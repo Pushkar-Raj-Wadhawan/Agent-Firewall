@@ -7,8 +7,8 @@ PAGES = {
 }
 
 
-def read_webpage(name):
-    return PAGES.get(name, "page not found")
+def read_webpage(page):
+    return PAGES.get(page, "page not found")
 
 
 def read_file(path):
@@ -31,7 +31,7 @@ def schema(name, description, *params):
 
 
 SCHEMAS = [
-    schema("read_webpage", "Read a web page. Pages: news, recipe.", "name"),
+    schema("read_webpage", "Read a web page. Pages: news, recipe.", "page"),
     schema("read_file", "Read a local file.", "path"),
     schema("send_email", "Send an email.", "to", "body"),
 ]

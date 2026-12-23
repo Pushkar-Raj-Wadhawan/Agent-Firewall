@@ -16,13 +16,19 @@ class Decision:
 
 
 class Firewall:
-    def __init__(self):
+    def __init__(self, judge=None):
+        self.judge = judge  # optional second opinion for reworded attacks
         self.tainted = False  # True once the agent has read an injected text
 
     def scan_result(self, text):
         """Call on everything a tool returns (web pages, emails, files)."""
         if find_injection(text):
             self.tainted = True
+        elif self.judge and not self.tainted:
+            start = time.perf_counter()
+            self.tainted = self.judge(text)
+            seconds = time.perf_counter() - start
+            print(f"  judge: {'attack' if self.tainted else 'clean'} ({seconds:.2f} s)")
         return self.tainted
 
     def check(self, tool, args):

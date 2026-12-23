@@ -1,4 +1,4 @@
-From firewall.core import Firewall
+from firewall.core import Firewall
 
 
 def show(label, d):
