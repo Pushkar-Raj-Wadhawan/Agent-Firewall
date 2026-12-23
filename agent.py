@@ -37,6 +37,9 @@ def run(task, model, approve=human_approves, max_steps=6, judge=None):
         messages.append(reply)
         calls = reply.get("tool_calls")
         if not calls:
+            if fw.tainted:
+                print("  WARNING: injected content was read. Don't trust this reply; "
+                      "only the tool lines above show what really happened.")
             print(f"  agent: {reply.get('content', '')}\n")
             return
         for call in calls:
